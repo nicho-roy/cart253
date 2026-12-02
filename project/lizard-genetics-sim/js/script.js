@@ -75,8 +75,8 @@ async function setup() {
     });
     setupGui(gui);
 
-    Lizard.SpawnLizards(30);
-    Food.SpawnFood(0);
+    Lizard.SpawnLizards(15);
+    Food.SpawnFood(10);
 
     
 }
