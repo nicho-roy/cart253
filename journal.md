@@ -1,5 +1,34 @@
 # Reflective Journal
 
+## 2026-12-03
+> This is the final journal of my cart253 class. It really has been great to be free of the corporate slog of commercial computer science and instead pour my programming skills into something special. Overall, I am unimaginably proud of the current state of my lizard genetics simulation. Somehow I thought scope creep would get me, but from the countless prototpes I actually paced myself this time and got it done fairly early. Regarding the actual simulation itself, for how happy am I with it, I won't say it's perfect, as there is much to be done before claiming perfection. These range from little features, to bug fixes, and issues with the FABRIK logic.
+>
+> <br>
+>
+> By far the coolest feature I wish to add, is a better way to interact with simulation, rather than simply changing the observation experience. What I mean by this, is actually being able to pick up and drag lizards, OR if I get the time, the ability to control one of the lizards via keyboard/mouse. For as insanely cool the latter might be, I fear it might get weird with the state machine logic, since that is already a complex mess (not entirely spaghetti code, more akin to shoe lace). If I had to include something it'd be that for sure. would help escpecially in taking screenshots for the presentation since these little bastards move so sporadically and aren't very photogenic.
+>
+> <br>
+>
+> Second on the chopping block, and probably more urgent for the sake of a proper evoltuion simulation, is tweaking some of the survival features and genetics of the lizards. For one, as mentioned in my persentation, high perception is favored in lizard populations, as it allows to track more food, however it currently doesn't have a cost. For the sake of proving natural selection, it works as intended, but in real life, there is a cost to developing the senses in animals, so perhaps I'll add a slight hunger cost to perception in the future. This will hopefully result in a balance where perception is only developped when absolutley needed. With this, I theorize that simulations with high food spawns won't have populations with high perception, as it would be overkill in that scenario.
+>
+> <br>
+>
+> On that note, the rest state also needs some tweaking, since in its current state, lizards will enter it randomly upon reaching below a certain hunger threshold. I want lizards instead to be more likely to enter a rest when their hunger is lower, since then it become more of a survival tool as opposed to a novelty.
+>
+> <br>
+>
+> Lizard predation would also be cool. That might involve letting lizards view eachother as food when reached a certain size threshold, but that would also need a fleeing mechanic so prey lizards can have a chance. I was really inspired by Nicole's presentation, as her game featured 2 different organisms which interacted with eachother in a predator to prey relationship. I must say this leads to interesting ecology that I wish I could've implemented myself. Following Nicole's idea, I could perhaps have a species of insect that behaves similarly to the lizards, but also interacts with them by being prey. Then I could build a sort of food chain by letting insects eat the green food spawns and for lizards to eat the insects, but remaining strictly insectivorous as to have the lizard population rely on the insects existence for food. That or I'd have a species that hunts lizards. Either way, having 2 species rely on eachother to survive is a VERY interesting concept to simulation, although challenging.
+>
+> <br>
+>
+> Now on to some bugs and instances of duct tape in the code. For one, the code to make sure limbs bend in the correct orientation is a bit weird, as it takes shortcuts to do so. The limbs have a defined bend direction, in which they apply a small amount of rotation in that direction. This lets elbows bend the same way most of the time. This a very patch workaround that I don't like, as in true IK, something called a "pole vector" is used instead to dictate the direction of rotation. There are also issues with the way in which lizards gait (the manner in which their limbs alternate in locomotion), whereby on certain phases of the walk cycle, the 2 limbs in motion will fire immediately after the others arrived at their target. I'm not quite sure how to fix this just yet, and it's barely noticable in my opinion, but it does bother me slightly. IK is very hard to get right, and there is lot more ot it that just simple FABRIK. Theres probably and alorithm out there somewhere for my issue tho, I just don't know it. Finally, I have a minor issue with the "Clear Bodies" button not clearing all bodies in one shot, and instead needing to be pressed a few times to clear them all. Other than that the code is pretty sound from what I know. If anyone reading this finds any other bugs or means of improving upon what I mentioned here, you can email me. I would love to hear what yall have to say.
+>
+> <br>
+>
+> All that being said, this class was probably one of my favorites ever. I got to learn about IK, work with state machines, experiment with perlin noise (although that one was a bit of a train wreck), and create probably my proudest programming project ever. It has been a pleasure to get to work at my own pace, and be encouraged to challenge my abilites, even at a skill level above the main curriculum. I hope to one day return to this project and make some major overhauls to it. Goodbye for now ;)
+
+
+
 
 ## 2026-11-26
 > I've added a lot to the lizard simulation, including proper breeding and survival elements for the lizard, along with a GUI for controlling the simulation. I'll go over each in depth:
