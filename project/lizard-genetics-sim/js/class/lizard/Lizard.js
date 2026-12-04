@@ -148,6 +148,9 @@ class Lizard {
         return newColor;
     }
 
+    /**
+     * The main function that is called by the script every frame, calls all important frame specific functions
+     */
     act() {
         if (this.alive) {
             this.updateState();
@@ -161,12 +164,18 @@ class Lizard {
         this.DEBUG_DRAW();
     }
 
+    /**
+     * supplies the bodyJointGroup with necessary infor for physics calculation
+     */
     moveToTarget() {
         const currentSpeedMult = (this.isSprinting) ? this.sprintMult : 1
         this.body.speedMult = currentSpeedMult;
         this.body.targetVector = this.targetVector;
     }
 
+    /**
+     * calculates hunger drain and expends a desired hunger amount per frame
+     */
     calcHungerDrain() {
         let hungerDrain = Lizard.BASE_HUNGER_DRAIN;
         hungerDrain *= this.size;
@@ -186,10 +195,19 @@ class Lizard {
         obj.remove();
     }
 
+    /**
+     * a check function to verify that the lizard meets the hunger requirment for breeding 
+     * @returns boolean
+     */
     meetsBreedCondition() {
         return this.hunger > this.breedHungerCost;
     }
 
+    /**
+     * the final product of a successful mating sequence
+     * each partner runs this funct once when finished mating
+     * both pay the hunger cost, but only the female spawns an offspring
+     */
     breed() {
         this.hunger -= this.breedHungerCost / Lizard.MATING_COST_MULT;
         if (this.gender === 'F') {
@@ -240,6 +258,9 @@ class Lizard {
         }
     }
 
+    /**
+     * removes a lizard from the objArr, and thus removes it from the simulation entirely
+     */
     remove() {
         const i = objArr.indexOf(this);
         if (i !== -1) objArr.splice(i, 1);
@@ -248,14 +269,24 @@ class Lizard {
 
 
     //STATE MACHINE
+    /**
+     * enters the inital state
+     */
     awake() {
         this.switchState(this.wanderState);
     }
     
+    /**
+     * called every frame to enact the behaviours of whatever state the lizard is in
+     */
     updateState() {
         this.currentState.updateState(this);
     }
 
+    /**
+     * switches the current state so it can begin acting under the new one
+     * @param {*} state 
+     */
     switchState(state) {
         this.currentState = state;
         this.currentState.enterState(this);
