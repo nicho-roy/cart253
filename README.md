@@ -15,7 +15,14 @@ This is a repo containing a collection of short programing projects for my CART 
 ## Links
 
 ### Final Project
+<!-- Lizard Genetics Sim -->
+>![lizard-img](./assets/images/lizard-gen-sim.png)
+> <br>
 >[Lizard Genetics Simulation](./project/lizard-genetics-sim/index.html)
+> <br>
+> Code:
+> <br>
+> [main](./project/lizard-genetics-sim/js/class/)
 
 
 ### Data
