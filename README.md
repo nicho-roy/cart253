@@ -18,11 +18,38 @@ This is a repo containing a collection of short programing projects for my CART 
 <!-- Lizard Genetics Sim -->
 >![lizard-img](./assets/images/lizard-gen-sim.png)
 > <br>
->[Lizard Genetics Simulation](./project/lizard-genetics-sim/index.html)
+>[== Lizard Genetics Simulation ==](./project/lizard-genetics-sim/index.html)
 > <br>
-> Code:
 > <br>
-> [main](./project/lizard-genetics-sim/js/class/)
+> == Code ==
+> <br>
+> Js
+> - [script](./project/lizard-genetics-sim/js/script.js)
+> - [util](./project/lizard-genetics-sim/js/util.js)
+> <br>
+>
+> Lizard Controllers
+> - [lizard behaviour controller](./project/lizard-genetics-sim/js/class/lizard/Lizard.js)
+> - [lizard physics body controller](./project/lizard-genetics-sim/js/class/lizard/BodyJointGroup.js)
+> - [lizard physics joint controller](./project/lizard-genetics-sim/js/class/lizard/LimbJointGroup.js)
+> - [joint class](./project/lizard-genetics-sim/js/class/lizard/Joint.js)
+> <br>
+>
+> Lizarrd State Machine
+> - [base](./project/lizard-genetics-sim/js/class/lizard/states/LizardBaseState.js)
+> - [wander](./project/lizard-genetics-sim/js/class/lizard/states/LizardWanderState.js)
+> - [chase](./project/lizard-genetics-sim/js/class/lizard/states/LizardChaseState.js)
+> - [breed](./project/lizard-genetics-sim/js/class/lizard/states/LizardBreedState.js)
+> - [rest](./project/lizard-genetics-sim/js/class/lizard/states/LizardRestState.js)
+> <br>
+>
+> Food
+> - [food](./project/lizard-genetics-sim/js/class/obj/Food.js)
+> <br>
+
+<br>
+<br>
+
 
 
 ### Data
