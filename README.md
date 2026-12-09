@@ -18,13 +18,14 @@ This is a repo containing a collection of short programing projects for my CART 
 <!-- Lizard Genetics Sim -->
 >![lizard-img](./assets/images/lizard-gen-sim.png)
 > <br>
->[== Lizard Genetics Simulation ==](./project/lizard-genetics-sim/index.html)
+>[== Lizard Evolution Simulator ==](./project/lizard-genetics-sim/index.html)
 > <br>
 > <br>
 > == Code ==
 > <br>
 > Js
 > - [script](./project/lizard-genetics-sim/js/script.js)
+> - [pickup](./project/lizard-genetics-sim/js/pickup.js)
 > - [util](./project/lizard-genetics-sim/js/util.js)
 > <br>
 >
