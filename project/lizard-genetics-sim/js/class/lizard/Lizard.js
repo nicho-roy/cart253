@@ -264,6 +264,7 @@ class Lizard {
     remove() {
         const i = objArr.indexOf(this);
         if (i !== -1) objArr.splice(i, 1);
+        this.alive = false;
     }
 
 

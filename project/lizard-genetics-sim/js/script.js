@@ -52,20 +52,20 @@ let lizardBaseArr = [
 
 ];
 
-
 let objArr = []; //every item must have: pos, act()
 let simSpeed = 1;
 let simTick = 0; //essentially the frame count, accounting for sim speed
 let foodSpawnRate = 1.5;
+let resolution = 1;
 let showPerception = false;
 let showStats = true;
 let showBody = true;
 let bgColor = "rgb(240, 240, 240)"
 
 async function setup() {
-    pixelDensity(0.001);
-    angleMode(DEGREES);
     createCanvas(CANVAS.x, CANVAS.y);
+    pixelDensity(resolution);
+    angleMode(DEGREES);
 
     let gui = new UIL.Gui({ // interfaccia
         css: 'right:0; top:0;',
@@ -127,6 +127,9 @@ function setupGui(gui) {
     );
 
     const gui_grp2 = gui.add('group', { name: 'GRAPHICS' });
+    gui_grp2.add('slide', { name: 'Resolution', value: resolution, min: 0.1, max: 2, step: 0.1 }).onChange(
+        function (value) { resolution = value; pixelDensity(resolution) }
+    );
     gui_grp2.add('button', { name: 'Toggle Body', h: 30 }).onChange(
         function () { showBody = !showBody }
     );
