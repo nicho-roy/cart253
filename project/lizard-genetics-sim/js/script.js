@@ -152,9 +152,12 @@ function setupGui(gui) {
         function () { Lizard.SpawnLizards(1) }
     );
     gui_grp3.add('button', { name: 'Clear Bodies', h: 50 }).onChange(
-        function () { objArr.forEach(e => {
-            if (!(e.alive)) e.remove();
-        }) }
+        function () { 
+            //loop backwards to avoid splicing issues with many piled bodies
+            for (let i = objArr.length - 1; i >= 0; i--) {
+                if (objArr[i].alive === false) objArr[i].remove();
+            }
+        }
     );
     gui_grp3.add('number', { name: 'Food Rate', value: foodSpawnRate, min: 0, max: 100, step: 0.1 }).onChange(
         function (value) { foodSpawnRate = value }

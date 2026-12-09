@@ -51,6 +51,7 @@ class Lizard {
         this.size = traitGenes.size;
         this.targetVector = createVector(x,y);
         this.frameBuffer = 15; //frame buffer cooldown so actions dont run every frame
+        this.held = false;
 
         //appearance
         this.colorGenes = {};
@@ -159,6 +160,11 @@ class Lizard {
             this.calcHungerDrain();
         } else {
             // this.runDecay();
+        }
+
+        if (this.held) {
+            this.pos.set(createVector(mouseX, mouseY));
+            this.body.act();
         }
     }
 
@@ -303,11 +309,12 @@ class Lizard {
         for (let i = 0; i < amt; i++) {
             const pos = Util.getRandomScreenPos();
             const traitGenes = {
-                speed: random(0.25, 0.75),
-                size: random(1, 1.5),
+                speed: Lizard.RollOffspringGene(0.25, 0.75),
+                size: Lizard.RollOffspringGene(1, 1.5),
                 generation: 1,
-                perceptionSkill: random(0.95, 1.15),
+                perceptionSkill: Lizard.RollOffspringGene(0.95, 1.15),
             }
+            //init spawns are not affected by mutations
             const colorGenes = {
                 color1: color(random(0, 255), random(0, 255), random(0, 255)),
                 color2: color(random(0, 255), random(0, 255), random(0, 255)),
