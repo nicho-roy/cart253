@@ -155,7 +155,7 @@ function setupGui(gui) {
         function () {
             //loop backwards to avoid splicing issues with many piled bodies
             for (let i = objArr.length - 1; i >= 0; i--) {
-                if (Util.RollPercentChance(50)) objArr[i].alive = false;
+                if ((objArr[i] instanceof Lizard) && (Util.RollPercentChance(50))) objArr[i].alive = false;
             }
         }
     );
