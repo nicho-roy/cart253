@@ -33,7 +33,7 @@ class Food {
     }
 
     act() {
-        this.draw();
+        //does nothing, used to call draw
     }
 
     /**

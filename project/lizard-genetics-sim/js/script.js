@@ -90,14 +90,14 @@ function draw() {
  * @param {*} amt 
  */
 function drawSim(amt) {
+    background(bgColor);
     for (let i = 0; i < amt; i++) {
         simTick++;
-        background(bgColor);
-
         Food.TickFoodGeneration(foodSpawnRate);
-        drawArr(objArr);
-        drawText();
+        actArr(objArr);
     }
+    drawArr(objArr);
+    drawText();
 }
 
 let fpsSmooth = 60;
@@ -113,7 +113,7 @@ function drawText() {
 
 function setupGui(gui) {
     const gui_grp1 = gui.add('group', { name: 'PLAYBACK' });
-    gui_grp1.add('slide', {name: 'Sim Speed', value: 1, min: 1, max: 50, step: 1}).onChange(
+    gui_grp1.add('slide', {name: 'Sim Speed', value: 1, min: 1, max: 80, step: 1}).onChange(
         function(value){ simSpeed = value}
     );
     gui_grp1.add('button', { name: 'Pause', h:50}).onChange(
@@ -164,9 +164,15 @@ function setupGui(gui) {
     );
 }
 
-function drawArr(arr) {
+function actArr(arr) {
     arr.forEach(e => {
         e.act();
+    });
+}
+
+function drawArr(arr) {
+    arr.forEach(e => {
+        e.draw();
     });
 }
 

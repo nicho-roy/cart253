@@ -160,8 +160,6 @@ class Lizard {
         } else {
             // this.runDecay();
         }
-        this.draw();
-        this.DEBUG_DRAW();
     }
 
     /**
@@ -334,6 +332,7 @@ class Lizard {
      */
     draw() {
         this.body.draw();
+        this.DEBUG_DRAW();
     }
 
     //DEBUG
