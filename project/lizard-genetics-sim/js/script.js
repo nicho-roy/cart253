@@ -113,7 +113,7 @@ function drawText() {
 
 function setupGui(gui) {
     const gui_grp1 = gui.add('group', { name: 'PLAYBACK' });
-    gui_grp1.add('slide', {name: 'Sim Speed', value: 1, min: 1, max: 80, step: 1}).onChange(
+    gui_grp1.add('slide', {name: 'Sim Speed', value: 1, min: 1, max: 100, step: 1}).onChange(
         function(value){ simSpeed = value}
     );
     gui_grp1.add('button', { name: 'Pause', h:50}).onChange(
@@ -150,6 +150,14 @@ function setupGui(gui) {
     const gui_grp3 = gui.add('group', { name: 'ACTIONS' });
     gui_grp3.add('button', { name: 'Spawn Lizard', h: 50 }).onChange(
         function () { Lizard.SpawnLizards(1) }
+    );
+    gui_grp3.add('button', { name: 'Purge', h: 50 }).onChange(
+        function () {
+            //loop backwards to avoid splicing issues with many piled bodies
+            for (let i = objArr.length - 1; i >= 0; i--) {
+                if (Util.RollPercentChance(50)) objArr[i].alive = false;
+            }
+        }
     );
     gui_grp3.add('button', { name: 'Clear Bodies', h: 50 }).onChange(
         function () { 
